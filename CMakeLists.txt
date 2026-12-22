@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(linalg src/linalg.cpp)
+add_library(linalg src/vec3.cpp)
 target_include_directories(linalg
     PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
@@ -17,9 +17,9 @@ target_compile_options(linalg
 
 enable_testing()
 
-add_executable(test_smoke tests/test_smoke.cpp)
-target_link_libraries(test_smoke PRIVATE linalg)
-target_compile_options(test_smoke
+add_executable(vector tests/vector.cpp)
+target_link_libraries(vector PRIVATE linalg)
+target_compile_options(vector
     PRIVATE -Wall -Wextra -Wpedantic -Wconversion
 )
-add_test(NAME smoke_test COMMAND test_smoke)
+add_test(NAME vector_test COMMAND vector)
